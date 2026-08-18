@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ali Chairman Guest In | Booking</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f6f7f9;color:#172033}
+header{background:#0b1d33;color:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:24px;font-weight:800}.nav a{color:#fff;text-decoration:none;margin-left:18px}
+.hero{min-height:440px;padding:80px 6%;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.2)),url('ali-chairman-hotel.jpg') center/cover}
+.hero h1{font-size:clamp(38px,6vw,68px);max-width:700px;margin:0 0 12px}.hero p{font-size:20px}.btn{display:inline-block;background:#d9a634;color:#111;border:0;border-radius:8px;padding:13px 22px;font-weight:700;text-decoration:none;cursor:pointer}
+section{padding:48px 6%}.title{text-align:center;margin-bottom:28px}.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}.card,.panel{background:#fff;border-radius:14px;box-shadow:0 8px 25px #0001;padding:22px}.card img{width:100%;height:180px;object-fit:cover;border-radius:10px}.price{color:#ae7900;font-size:22px;font-weight:800}
+.booking{max-width:900px;margin:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}label{font-weight:700}input,select{width:100%;padding:13px;margin-top:6px;border:1px solid #ccd2db;border-radius:8px}.full{grid-column:1/-1}
+.admin{background:#eef2f6}.hidden{display:none}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left;white-space:nowrap}.status{font-weight:700}
+footer{background:#0b1d33;color:#fff;text-align:center;padding:30px}
+@media(max-width:650px){header{display:block}.nav{margin-top:10px}.nav a{margin:0 12px 0 0}.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ALI CHAIRMAN GUEST IN</div>
+  <nav class="nav"><a href="#rooms">Rooms</a><a href="#booking">Book</a><a href="#contact">Contact</a><a href="#admin">Admin</a></nav>
+</header>
+
+<div class="hero">
+ <div>
+  <h1>Comfort, Luxury & Hospitality in Maiduguri</h1>
+  <p>Book your stay at Ali Chairman Guest In.</p>
+  <a class="btn" href="#booking">BOOK YOUR STAY</a>
+ </div>
+</div>
+
+<section id="rooms">
+ <div class="title"><h2>Our Rooms</h2><p>Comfortable rooms for your stay.</p></div>
+ <div class="rooms">
+  <div class="card"><img src="ali-chairman-hotel.jpg"><h3>Standard Room</h3><div class="price">₦15,000 / night</div><p>Comfortable room • Private bathroom • Clean environment</p><a class="btn" href="#booking" onclick="selectRoom('Standard Room')">Book Now</a></div>
+  <div class="card"><img src="ali-chairman-hotel.jpg"><h3>Deluxe Room</h3><div class="price">Contact for price</div><p>Spacious room • Premium comfort • Private bathroom</p><a class="btn" href="#booking" onclick="selectRoom('Deluxe Room')">Book Now</a></div>
+  <div class="card"><img src="ali-chairman-hotel.jpg"><h3>Executive Suite</h3><div class="price">Contact for price</div><p>Large space • Premium service • Comfortable setting</p><a class="btn" href="#booking" onclick="selectRoom('Executive Suite')">Book Now</a></div>
+ </div>
+</section>
+
+<section id="booking">
+ <div class="title"><h2>Online Booking</h2><p>Send your booking request and receive confirmation through WhatsApp.</p></div>
+ <div class="panel booking">
+  <form id="bookingForm" class="grid">
+   <div><label>Full Name</label><input id="name" required></div>
+   <div><label>Phone</label><input id="phone" required placeholder="080..."></div>
+   <div><label>Room</label><select id="room"><option>Standard Room</option><option>Deluxe Room</option><option>Executive Suite</option></select></div>
+   <div><label>Guests</label><input id="guests" type="number" min="1" value="1" required></div>
+   <div><label>Check-in</label><input id="checkin" type="date" required></div>
+   <div><label>Check-out</label><input id="checkout" type="date" required></div>
+   <div class="full"><label>Special Request</label><input id="request" placeholder="Optional"></div>
+   <button class="btn full" type="submit">Submit Booking & WhatsApp</button>
+  </form>
+  <p id="bookingMsg"></p>
+  <hr>
+  <h3>Payment</h3>
+  <p>For live online card/bank payment, a payment gateway account and API/public key must be connected. This version records the booking and sends it to WhatsApp; it does not pretend to process real payments without your gateway credentials.</p>
+  <button class="btn" onclick="paymentNotice()">Pay Booking Deposit</button>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="title"><h2>Contact Us</h2>
+ <p>📞 Call / WhatsApp: <strong>0903668006</strong></p>
+ <p>📱 Customer Contact: <strong>08088810892</strong></p>
+ <p>📍 Abbaganaram, opposite Abbaganaram Primary Health Care, Maiduguri, Borno State</p>
+ </div>
+</section>
+
+<section id="admin" class="admin">
+ <div class="title"><h2>Admin Dashboard</h2><p>Private hotel booking management area.</p></div>
+ <div class="panel">
+  <div id="loginBox">
+   <input id="adminPass" type="password" placeholder="Admin password">
+   <button class="btn" onclick="login()">Login</button>
+   <p><small>Demo password: <strong>1234</strong>. Change this before publishing the site.</small></p>
+  </div>
+  <div id="dashboard" class="hidden">
+   <p><strong>Total bookings: <span id="count">0</span></strong> <button class="btn" onclick="clearBookings()">Clear All</button></p>
+   <div class="tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Room</th><th>Guests</th><th>Stay</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<footer>© 2026 Ali Chairman Guest In • Maiduguri</footer>
+
+<script>
+const WA="234903668006";
+function selectRoom(r){document.getElementById('room').value=r;location.hash='booking'}
+function paymentNotice(){alert("Live payment is not activated yet. Add your Paystack/Flutterwave public key and backend verification before accepting real payments.");}
+
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const b={
+  created:new Date().toLocaleString(),
+  name:document.getElementById('name').value,
+  phone:document.getElementById('phone').value,
+  room:document.getElementById('room').value,
+  guests:document.getElementById('guests').value,
+  checkin:document.getElementById('checkin').value,
+  checkout:document.getElementById('checkout').value,
+  request:document.getElementById('request').value
+ };
+ const list=JSON.parse(localStorage.getItem('aliBookings')||'[]');list.push(b);localStorage.setItem('aliBookings',JSON.stringify(list));
+ const text=`ALI CHAIRMAN GUEST IN - BOOKING REQUEST
+Name: ${b.name}
+Phone: ${b.phone}
+Room: ${b.room}
+Guests: ${b.guests}
+Check-in: ${b.checkin}
+Check-out: ${b.checkout}
+Request: ${b.request}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`,'_blank');
+ document.getElementById('bookingMsg').textContent="Booking saved. WhatsApp has been opened for confirmation.";
+ this.reset();
+});
+
+function login(){
+ if(document.getElementById('adminPass').value==='1234'){
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');renderBookings();
+ }else alert('Wrong password');
+}
+function renderBookings(){
+ const list=JSON.parse(localStorage.getItem('aliBookings')||'[]');
+ document.getElementById('count').textContent=list.length;
+ document.getElementById('bookingRows').innerHTML=list.map(b=>`<tr><td>${b.created}</td><td>${b.name}</td><td>${b.phone}</td><td>${b.room}</td><td>${b.guests}</td><td>${b.checkin} → ${b.checkout}</td></tr>`).join('');
+}
+function clearBookings(){if(confirm('Delete all saved bookings on this browser?')){localStorage.removeItem('aliBookings');renderBookings();}}
+</script>
+</body>
+</html>
